@@ -26,6 +26,8 @@ npm run db:reset:online   # creates the online table and makes the 5 sample coup
 npm run deploy            # publishes the page and prints its link
 ```
 
+Then put your page's link in `scripts/make-samples.mjs` and run `npm run samples`, so the QR codes open your page.
+
 ## How it is organised
 
 | File | Job |
@@ -40,6 +42,6 @@ npm run deploy            # publishes the page and prints its link
 ## Good to know
 
 - **Works once:** checking and marking happen in one database step, so only one phone can succeed.
-- **QR codes** hold only the short code, never the member's name.
+- **QR codes** hold a link to the page plus the short code, never the member's name. Scan them from the page or with the phone's own camera app. Opening the link only checks the coupon; it does not mark it as used.
 - **"Today"** is the UAE day. Times are shown in UAE time on every phone.
 - **No sign-in yet:** anyone with the link can check a coupon and mark it as used. Add a staff PIN before using real member data.

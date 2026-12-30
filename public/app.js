@@ -18,12 +18,17 @@ const couponPath = (code) => `/api/coupons/${encodeURIComponent(code)}`;
 
 // ---------- Camera ----------
 
-const scanner = new QrScanner($('video'), (result) => checkCoupon(result.data), {
+const scanner = new QrScanner($('video'), (result) => checkCoupon(codeFromQr(result.data)), {
   preferredCamera: 'environment', // the back camera
   highlightScanRegion: true,
   maxScansPerSecond: 10,
   returnDetailedScanResult: true,
 });
+
+/** A QR code holds a link ending in "#K7QM4XPT". One with only the code works too. */
+function codeFromQr(text) {
+  return text.split('#').at(-1);
+}
 
 async function startCamera() {
   showCameraMessage('Starting the camera…');
@@ -180,4 +185,14 @@ setInterval(() => { if (!document.hidden) loadToday(); }, 15_000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) loadToday(); });
 
 loadToday();
-startCamera();
+
+// The phone's own camera app opens the link in the QR code, so check that coupon straight away.
+const linkedCode = codeFromQr(location.hash);
+if (linkedCode) {
+  history.replaceState(null, '', location.pathname); // so a refresh starts a new scan
+  checkCoupon(linkedCode);
+} else {
+  startCamera();
+}
+// If another QR link opens in this same tab, start again with the new coupon.
+window.addEventListener('hashchange', () => location.reload());

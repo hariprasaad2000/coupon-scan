@@ -1,13 +1,16 @@
-// Makes a printable sheet of the sample coupons. The QR code holds only the short code.
+// Makes a printable sheet of the sample coupons. Each QR code opens the page with that coupon.
 import { readFileSync, writeFileSync } from 'node:fs';
 import QRCode from 'qrcode';
+
+// Where the page is online. Change this if you publish it somewhere else.
+const PAGE_LINK = 'https://coupon-scan.hariprasaad2018.workers.dev/';
 
 const sql = readFileSync('db/sample-data.sql', 'utf8');
 const coupons = [...sql.matchAll(/\('([A-Z0-9]{8})',\s*'([^']+)',\s*'([^']+)'/g)];
 
 const cards = await Promise.all(
   coupons.map(async ([, code, member, offer]) => {
-    const qr = await QRCode.toString(code, { type: 'svg', margin: 4, errorCorrectionLevel: 'M' });
+    const qr = await QRCode.toString(`${PAGE_LINK}#${code}`, { type: 'svg', margin: 4, errorCorrectionLevel: 'M' });
     return `<article>${qr}<p class="code">${code.slice(0, 4)}-${code.slice(4)}</p><p>${offer}</p><p>${member}</p></article>`;
   }),
 );
