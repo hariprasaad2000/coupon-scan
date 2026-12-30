@@ -1,0 +1,126 @@
+:root {
+  --ink: #1b2140;
+  --muted: #5a617f;
+  --page: #f3f4fa;
+  --surface: #fff;
+  --line: #d9dcea;
+  --action: #3346d3;
+  --valid: #0a7048;
+  --used: #b0281f;
+  --unknown: #5a617f;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem calc(2rem + env(safe-area-inset-bottom));
+}
+h1 { font-size: 1.5rem; line-height: 1.2; margin: 0.25rem 0 1rem; }
+h2 { font-size: 1.25rem; margin: 2.25rem 0 0.75rem; }
+p { margin: 0; }
+
+button {
+  min-height: 3.25rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--action);
+  color: #fff;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:active { filter: brightness(0.9); }
+button:disabled { opacity: 0.6; cursor: default; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
+button.light { background: #fff; color: var(--ink); }
+
+.camera {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: 52vh;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--ink);
+}
+.camera video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.camera-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  line-height: 1.45;
+  color: #fff;
+  background: var(--ink);
+}
+.camera .scan-region-highlight-svg { stroke: #fff !important; }
+
+form { margin-top: 1.25rem; }
+label { display: block; margin-bottom: 0.5rem; color: var(--muted); }
+.code-row { display: flex; gap: 0.5rem; }
+input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: 0 1rem;
+  border: 1.5px solid #8a90ab;
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+input::placeholder { color: #767d99; font-weight: 400; }
+
+/* The result looks like the coupon itself: a ticket with a tear line. */
+.ticket { --state: var(--unknown); border-radius: 1.25rem; overflow: hidden; background: var(--surface); }
+.ticket.valid { --state: var(--valid); }
+.ticket.used { --state: var(--used); }
+.ticket-status { padding: 1.75rem 1.5rem; background: var(--state); color: #fff; }
+.status { font-size: 2.5rem; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+.status-detail { margin-top: 0.5rem; font-size: 1.125rem; line-height: 1.4; }
+.details { position: relative; margin: 0; padding: 1.5rem; display: grid; gap: 1rem; border-top: 3px dashed var(--page); }
+.details::before, .details::after {
+  content: '';
+  position: absolute;
+  top: calc(-0.75rem - 1.5px);
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--page);
+}
+.details::before { left: -0.75rem; }
+.details::after { right: -0.75rem; }
+dt { color: var(--muted); font-size: 0.9375rem; }
+dd { margin: 0.125rem 0 0; font-size: 1.25rem; font-weight: 650; overflow-wrap: anywhere; }
+
+.mark { width: 100%; min-height: 4rem; margin-top: 1rem; font-size: 1.25rem; }
+.next { width: 100%; margin-top: 0.5rem; background: transparent; color: var(--action); }
+
+#today-empty { color: var(--muted); }
+#today { list-style: none; margin: 0; padding: 0; }
+#today li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.125rem 1rem;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--line);
+}
+#today .name { font-weight: 650; overflow-wrap: anywhere; }
+#today time { font-variant-numeric: tabular-nums; }
+#today .offer { grid-column: 1 / -1; color: var(--muted); }

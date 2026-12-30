@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#1B2140" />
+    <title>Coupon check</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Coupon check</h1>
+
+      <section id="find" aria-label="Find a coupon">
+        <div id="camera" class="camera">
+          <video id="video" muted playsinline></video>
+          <div id="camera-message" class="camera-message">
+            <p id="camera-text">Starting the camera…</p>
+            <button id="camera-retry" class="light" type="button" hidden>Turn on camera</button>
+          </div>
+        </div>
+        <form id="code-form">
+          <label for="code">Or type the code under the QR</label>
+          <div class="code-row">
+            <input id="code" name="code" placeholder="ABCD-1234" maxlength="12" autocomplete="off"
+              autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="search" required />
+            <button type="submit">Check</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="result" aria-label="Coupon result" hidden>
+        <div id="ticket" class="ticket">
+          <div class="ticket-status" role="status">
+            <p id="status" class="status"></p>
+            <p id="status-detail" class="status-detail"></p>
+          </div>
+          <dl id="details" class="details">
+            <div><dt>Member</dt><dd id="member"></dd></div>
+            <div><dt>Coupon</dt><dd id="offer"></dd></div>
+            <div><dt>Code</dt><dd id="result-code"></dd></div>
+          </dl>
+        </div>
+        <button id="mark" class="mark" type="button">Mark as used</button>
+        <button id="again" class="mark" type="button">Check this coupon again</button>
+        <button id="next" class="next" type="button">Check another coupon</button>
+      </section>
+
+      <section aria-labelledby="today-title">
+        <h2 id="today-title">Used today</h2>
+        <p id="today-empty">No coupons used yet today.</p>
+        <ul id="today"></ul>
+      </section>
+    </main>
+  </body>
+</html>

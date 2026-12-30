@@ -1,0 +1,23 @@
+{
+  "name": "coupon-scan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:reset": "wrangler d1 execute coupon-scan --local --file=db/schema.sql && wrangler d1 execute coupon-scan --local --file=db/sample-data.sql",
+    "db:reset:online": "wrangler d1 execute coupon-scan --remote --yes --file=db/schema.sql && wrangler d1 execute coupon-scan --remote --yes --file=db/sample-data.sql",
+    "deploy": "wrangler deploy",
+    "samples": "node scripts/make-samples.mjs",
+    "typecheck": "wrangler types && tsc --noEmit",
+    "test": "node --test 'test/*.test.mjs'"
+  },
+  "devDependencies": {
+    "qrcode": "^1.5.4",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "dependencies": {
+    "qr-scanner": "^1.4.2"
+  }
+}
